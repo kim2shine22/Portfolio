@@ -3,239 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kim Matthews · Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <title>Kim Matthews — Strategy + Design</title>
+
+  <!-- Google Fonts: Overpass Mono (display) + IBM Plex Sans (labels/body) + Special Elite (free typewriter fallback for popups) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet" />
+
+  <!-- Adobe Fonts (Secret Service Typewriter): paste your Adobe Fonts kit <link> here when ready -->
+  <!-- <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css" /> -->
+
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
+  <!-- HEADER (Stage 2) -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="site-wordmark">Kim Matthews ~ Strategy &amp; Design Portfolio</a>
+      <nav aria-label="Primary">
+        <ul class="site-nav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#methodology">Methodology</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- page wrapper carries the top-to-bottom color gradient -->
   <div class="page">
 
-    <header class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">Online Portfolio</p>
-        <h1>Storytelling: <em>Inspiration's Operating System</em></h1>
-        <p class="intro">
-          Every story worth telling has a throughline. Across every project, every role, every industry that I've intersected, the constant is my methodology. The methodology is my brain's answer to every challenge, every compelling question ever placed in front of me. It's the answer to my own feral curiosity. A synthesis of everything I've ever learned from my professors, the wide array of collaborators, all of the bosses, friends, and mentors. It's the roadmap I use to navigate, to connect all of the dots across my career. And now, the methodology is the roadmap that I will use to take you through my portfolio.
-        </p>
+    <!-- HERO (Stage 3) -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <h1 class="hero-heading">Strategic<br>Storytelling:<br>A Work Horse<br>Solution.</h1>
+        <div class="hero-intro">
+          <p class="hero__para"><span class="hero__sentence">Across every project, every role, every industry is the one constant through-line: my methodology.</span> <span class="hero__sentence">A process that breaks down any project, large or small, into actionable steps - translating a collective idea into our future.</span></p>
+          <p class="hero__para"><span class="hero__sentence">I developed a methodology for a consistent, measurable approach to any challenge put before me.</span> <span class="hero__sentence">A framework designed to satisfy even my feral curiosity and attention to detail.</span></p>
+          <p class="hero__para"><span class="hero__sentence">A roadmap to navigate the entire constellation of my career into one coherent universe.</span> <span class="hero__sentence">And now, let's use this roadmap methodology to take the journey into strategic storytelling as my superpower.</span></p>
+        </div>
       </div>
+    </section>
 
-      <div class="spine-wrap" aria-hidden="true">
-        <svg class="spine-graphic" viewBox="0 0 1400 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-          <defs>
+    <!-- METHODOLOGY (Stages 4–7) -->
+    <section class="methodology" id="methodology">
+      <!-- builds in Stages 4–7 -->
+    </section>
 
-            <!-- VERTEBRAL BODY: warm x-ray gradient, top-lit -->
-            <radialGradient id="vbody" cx="38%" cy="32%" r="78%">
-              <stop offset="0%"   stop-color="#F4ECCC" stop-opacity="0.92"/>
-              <stop offset="32%"  stop-color="#E8E0B8" stop-opacity="0.78"/>
-              <stop offset="62%"  stop-color="#A67C3A" stop-opacity="0.60"/>
-              <stop offset="92%"  stop-color="#9B1B30" stop-opacity="0.42"/>
-              <stop offset="100%" stop-color="#130E1A" stop-opacity="0.32"/>
-            </radialGradient>
+    <!-- CASE STUDIES (Stage 8) -->
+    <section class="case-studies" id="case-studies">
+      <!-- builds in Stage 8 -->
+    </section>
 
-            <!-- SPINOUS PROCESS: deeper, more saturated -->
-            <linearGradient id="vproc" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%"   stop-color="#E8E0B8" stop-opacity="0.78"/>
-              <stop offset="45%"  stop-color="#A67C3A" stop-opacity="0.70"/>
-              <stop offset="100%" stop-color="#9B1B30" stop-opacity="0.55"/>
-            </linearGradient>
-
-            <!-- VERTEBRAL CANAL (foramen): dark center -->
-            <radialGradient id="vcanal" cx="50%" cy="50%" r="50%">
-              <stop offset="0%"   stop-color="#130E1A" stop-opacity="0.78"/>
-              <stop offset="55%"  stop-color="#9B1B30" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#9B1B30" stop-opacity="0"/>
-            </radialGradient>
-
-            <!-- DISC space hint (between vertebrae) -->
-            <radialGradient id="vdisc" cx="50%" cy="50%" r="50%">
-              <stop offset="0%"   stop-color="#130E1A" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#130E1A" stop-opacity="0"/>
-            </radialGradient>
-
-            <!-- ATMOSPHERIC GLOW -->
-            <radialGradient id="atmos-w" cx="50%" cy="50%" r="50%">
-              <stop offset="0%"   stop-color="#A67C3A" stop-opacity="0.20"/>
-              <stop offset="60%"  stop-color="#9B1B30" stop-opacity="0.08"/>
-              <stop offset="100%" stop-color="#9B1B30" stop-opacity="0"/>
-            </radialGradient>
-
-            <radialGradient id="atmos-c" cx="50%" cy="50%" r="50%">
-              <stop offset="0%"   stop-color="#1B5C96" stop-opacity="0.12"/>
-              <stop offset="100%" stop-color="#1B5C96" stop-opacity="0"/>
-            </radialGradient>
-
-            <!-- FILTERS -->
-            <filter id="xray" x="-30%" y="-50%" width="160%" height="200%">
-              <feGaussianBlur stdDeviation="1.8" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-
-            <filter id="blur-s"><feGaussianBlur stdDeviation="2.5"/></filter>
-            <filter id="blur-m"><feGaussianBlur stdDeviation="5"/></filter>
-            <filter id="blur-l"><feGaussianBlur stdDeviation="14"/></filter>
-
-            <!-- ============================================
-                 ONE VERTEBRA — LATERAL (SIDE) VIEW
-                 Body on left | Canal in middle | Spinous process spike on right
-                 ============================================ -->
-            <g id="vertebra">
-
-              <!-- Soft halo behind everything -->
-              <ellipse cx="-5" cy="0" rx="60" ry="22" fill="#A67C3A" fill-opacity="0.12" filter="url(#blur-l)"/>
-
-              <!-- Drop shadow beneath -->
-              <ellipse cx="-8" cy="15" rx="40" ry="5" fill="#130E1A" fill-opacity="0.30" filter="url(#blur-m)"/>
-
-              <!-- Disc space hint (above) -->
-              <ellipse cx="-25" cy="-17" rx="22" ry="3" fill="url(#vdisc)"/>
-
-              <!-- SPINOUS PROCESS: pointed wedge going right -->
-              <path d="M 2,-6 C 16,-8 30,-4 38,1 C 35,4 32,5 30,6 C 20,9 8,9 2,7 Z"
-                    fill="url(#vproc)"
-                    stroke="#9B1B30" stroke-width="0.5" stroke-opacity="0.55"
-                    filter="url(#xray)"/>
-
-              <!-- Articular process bumps -->
-              <ellipse cx="2"  cy="-11" rx="4.5" ry="3" fill="url(#vproc)" opacity="0.85"
-                       stroke="#A67C3A" stroke-width="0.3" stroke-opacity="0.5"/>
-              <ellipse cx="2"  cy="11"  rx="4.5" ry="3" fill="url(#vproc)" opacity="0.85"
-                       stroke="#A67C3A" stroke-width="0.3" stroke-opacity="0.5"/>
-
-              <!-- VERTEBRAL BODY: rectangular mass on the left -->
-              <path d="M -44,-14 C -46,-11 -46,11 -44,14 L -14,14 C -8,12 -4,8 -2,4 L -2,-4 C -4,-8 -8,-12 -14,-14 Z"
-                    fill="url(#vbody)"
-                    stroke="#A67C3A" stroke-width="0.8" stroke-opacity="0.6"
-                    filter="url(#xray)"/>
-
-              <!-- Pedicle/lamina connecting body to back -->
-              <path d="M -14,-12 C -8,-10 -4,-6 -2,-3 L -2,3 C -4,6 -8,10 -14,12 Z"
-                    fill="url(#vbody)"
-                    opacity="0.65"/>
-
-              <!-- VERTEBRAL FORAMEN: spinal canal opening -->
-              <ellipse cx="-5" cy="0" rx="6" ry="6" fill="url(#vcanal)"/>
-
-              <!-- Inner body detail outline -->
-              <path d="M -40,-10 C -42,-7 -42,7 -40,10 L -16,10 C -12,8 -10,5 -9,2 L -9,-2 C -10,-5 -12,-8 -16,-10 Z"
-                    fill="none"
-                    stroke="#E8E0B8" stroke-width="0.4" stroke-opacity="0.45"/>
-
-              <!-- Top edge highlight -->
-              <path d="M -40,-12 C -28,-14 -14,-13 -4,-10"
-                    stroke="#F4ECCC" stroke-width="1.6" stroke-opacity="0.65"
-                    stroke-linecap="round"
-                    fill="none"
-                    filter="url(#blur-s)"/>
-
-              <!-- Disc space hint (below) -->
-              <ellipse cx="-25" cy="17" rx="22" ry="3" fill="url(#vdisc)"/>
-
-            </g>
-
-            <!-- ============================================
-                 SACRUM — fused triangular base
-                 ============================================ -->
-            <g id="sacrum">
-              <ellipse cx="0" cy="-5" rx="55" ry="20" fill="#A67C3A" fill-opacity="0.15" filter="url(#blur-l)"/>
-              <ellipse cx="0" cy="22" rx="42" ry="6" fill="#130E1A" fill-opacity="0.35" filter="url(#blur-m)"/>
-
-              <!-- Sacrum shape: triangular, broader at top -->
-              <path d="M -48,-22 C -50,-15 -42,22 -10,30 C 22,30 36,18 42,2 C 46,-12 38,-22 18,-25 Z"
-                    fill="url(#vbody)"
-                    stroke="#A67C3A" stroke-width="0.9" stroke-opacity="0.6"
-                    filter="url(#xray)"/>
-
-              <!-- Fused vertebrae horizontal lines -->
-              <path d="M -36,-12 C -20,-10 18,-10 32,-8" stroke="#A67C3A" stroke-width="0.5" stroke-opacity="0.55" fill="none"/>
-              <path d="M -38,-2  C -20,0  20,0  34,2"    stroke="#A67C3A" stroke-width="0.5" stroke-opacity="0.55" fill="none"/>
-              <path d="M -34,8   C -18,11 18,11 32,12"   stroke="#A67C3A" stroke-width="0.5" stroke-opacity="0.55" fill="none"/>
-              <path d="M -28,18  C -12,21 14,21 26,20"   stroke="#A67C3A" stroke-width="0.5" stroke-opacity="0.55" fill="none"/>
-
-              <!-- Sacral foramina -->
-              <ellipse cx="-14" cy="-6" rx="2.5" ry="2" fill="#130E1A" fill-opacity="0.55"/>
-              <ellipse cx="8"   cy="-6" rx="2.5" ry="2" fill="#130E1A" fill-opacity="0.55"/>
-              <ellipse cx="-12" cy="6"  rx="2.5" ry="2" fill="#130E1A" fill-opacity="0.55"/>
-              <ellipse cx="12"  cy="6"  rx="2.5" ry="2" fill="#130E1A" fill-opacity="0.55"/>
-
-              <!-- Top highlight -->
-              <path d="M -42,-18 C -25,-23 10,-23 32,-18"
-                    stroke="#F4ECCC" stroke-width="1.6" stroke-opacity="0.6"
-                    stroke-linecap="round"
-                    fill="none"
-                    filter="url(#blur-s)"/>
-            </g>
-
-          </defs>
-
-          <!-- ============ ATMOSPHERIC FIELD ============ -->
-          <ellipse cx="130"  cy="130" rx="200" ry="155" fill="url(#atmos-w)"/>
-          <ellipse cx="540"  cy="305" rx="280" ry="195" fill="url(#atmos-w)"/>
-          <ellipse cx="970"  cy="135" rx="200" ry="155" fill="url(#atmos-w)"/>
-          <ellipse cx="330"  cy="225" rx="190" ry="155" fill="url(#atmos-c)"/>
-          <ellipse cx="780"  cy="225" rx="190" ry="155" fill="url(#atmos-c)"/>
-
-          <!-- ============ SPINAL CORD (arterial throughline) ============ -->
-          <path d="M 55,100
-                   C 100,400 840,370 986,100"
-                fill="none"
-                stroke="#9B1B30"
-                stroke-width="2"
-                stroke-opacity="0.5"
-                stroke-linecap="round"
-                filter="url(#blur-s)"/>
-
-          <!-- ============ VERTEBRAE: COMPRESSED NATURAL SPINAL S-CURVE ============
-               ~22% tighter horizontal spacing; same y-profile and curvature. -->
-
-          <!-- LUMBAR (5) — largest, steep descent -->
-          <use href="#vertebra" transform="translate(125,135) rotate(309) scale(1.28)"/>
-          <use href="#vertebra" transform="translate(170,172) rotate(310) scale(1.24)"/>
-          <use href="#vertebra" transform="translate(215,210) rotate(308) scale(1.21)"/>
-          <use href="#vertebra" transform="translate(260,242) rotate(303) scale(1.17)"/>
-          <use href="#vertebra" transform="translate(305,268) rotate(296) scale(1.13)"/>
-
-          <!-- THORACIC (12) — flattens to valley at T7, then sweeps up -->
-          <use href="#vertebra" transform="translate(350,286) rotate(290) scale(1.09)"/>
-          <use href="#vertebra" transform="translate(390,298) rotate(284) scale(1.06)"/>
-          <use href="#vertebra" transform="translate(430,306) rotate(280) scale(1.03)"/>
-          <use href="#vertebra" transform="translate(468,311) rotate(276) scale(1.00)"/>
-          <use href="#vertebra" transform="translate(506,314) rotate(274) scale(0.97)"/>
-          <use href="#vertebra" transform="translate(545,316) rotate(270) scale(0.94)"/>
-          <use href="#vertebra" transform="translate(584,308) rotate(254) scale(0.91)"/>
-          <use href="#vertebra" transform="translate(622,294) rotate(248) scale(0.88)"/>
-          <use href="#vertebra" transform="translate(660,277) rotate(245) scale(0.85)"/>
-          <use href="#vertebra" transform="translate(698,258) rotate(242) scale(0.82)"/>
-          <use href="#vertebra" transform="translate(735,237) rotate(239) scale(0.79)"/>
-          <use href="#vertebra" transform="translate(771,214) rotate(238) scale(0.76)"/>
-
-          <!-- CERVICAL (7) — steepening rise back to sacrum level -->
-          <use href="#vertebra" transform="translate(804,193) rotate(237) scale(0.73)"/>
-          <use href="#vertebra" transform="translate(836,172) rotate(237) scale(0.70)"/>
-          <use href="#vertebra" transform="translate(867,152) rotate(239) scale(0.67)"/>
-          <use href="#vertebra" transform="translate(898,134) rotate(241) scale(0.64)"/>
-          <use href="#vertebra" transform="translate(928,118) rotate(245) scale(0.61)"/>
-          <use href="#vertebra" transform="translate(957,107) rotate(253) scale(0.58)"/>
-          <use href="#vertebra" transform="translate(986,100) rotate(257) scale(0.55)"/>
-
-        </svg>
-      </div>
-    </header>
-
-    <main>
-      <section class="methodology">
-        <p class="eyebrow methodology-eyebrow">The Methodology</p>
-        <h2>Architecture and Location</h2>
-        <p>
-          The Methodology section is where the spine of my career lives on the page. It maps each node of my approach to the kinds of problems and industries I've worked in, so you can see how a single pattern of thinking moves across contexts.
-        </p>
-      </section>
-    </main>
+    <!-- FOOTER / CONTACT (Stage 9) -->
+    <footer class="site-footer" id="contact">
+      <!-- builds in Stage 9 -->
+    </footer>
 
   </div>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
