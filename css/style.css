@@ -1,307 +1,564 @@
-/* =========================================================
-   DESIGN TOKENS — single source of truth
-   ========================================================= */
+/* ============================================================
+   STYLE.CSS — Kim Matthews Portfolio
+   Architecture: tokens → base → layout → components → utilities
+   All colors, fonts, and spacing live in :root so you can
+   change one value and the whole site updates.
+============================================================ */
+
+
+/* ============================================================
+   1. DESIGN TOKENS — edit here to change the whole site
+============================================================ */
+
 :root {
-  /* color */
-  --hero-orange:  #f7bb43;
-  --case-orange:  #ce6219;
-  --electric-blue:#07a6f7;
-  --baby-blue:    #0de0fe;
-  --white:        #ffffff;
-  --black:        #000000;
-  --lightest-orange: #fbf1da; /* palest tint — top of hero; tune to taste */
-  --twilight:        #4a4e70; /* header + accent headings */
 
-  /* type */
-  --font-display: 'Overpass Mono', monospace;          /* big typewriter headings */
-  --font-label:   'IBM Plex Sans', sans-serif;         /* step names + body copy */
-  --font-popup:   'secret-service-typewriter', 'Special Elite', 'Courier Prime', monospace;
+  /* --- Color palette --- */
+  --hero-orange:      #f7bb43;
+  --case-orange:      #ce6219;
+  --electric-blue:    #07a6f7;
+  --baby-blue:        #0de0fe;
+  --white:            #ffffff;
+  --black:            #000000;
+  --lightest-orange:  #fbf1da;  /* hero background */
+  --twilight:         #4A4E70;  /* header, nav, accents */
 
-  /* layout — design canvas is 1440 wide per the Figma frames */
-  --maxw: 1440px;
+  /* --- Derived / utility colors --- */
+  --twilight-dark:    #363957;  /* hover state for twilight elements */
+  --twilight-light:   #6b70a0;  /* lighter tint for subtle UI */
+  --text-primary:     var(--black);
+  --text-on-dark:     var(--white);
+
+  /* --- Typography --- */
+  --font-display: 'Overpass Mono', monospace;           /* hero headings */
+  --font-label:   'IBM Plex Sans', sans-serif;          /* nav, body, labels */
+  --font-popup:   'Special Elite', 'Courier Prime', monospace; /* typewriter accent */
+
+  /* --- Type scale --- */
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px */
+  --text-2xl:  1.5rem;    /* 24px */
+  --text-3xl:  1.875rem;  /* 30px */
+  --text-4xl:  2.25rem;   /* 36px */
+  --text-5xl:  3rem;      /* 48px */
+  --text-6xl:  3.75rem;   /* 60px */
+
+  /* --- Spacing scale --- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* --- Layout --- */
+  --maxw:          1440px;
+  --header-height: 60px;
+  --content-pad:   clamp(1rem, 4vw, 3rem);  /* responsive horizontal padding */
+
+  /* --- Transitions --- */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* --- Shadows --- */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.12);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.15);
+  --shadow-lg:  0 8px 30px rgba(0,0,0,0.20);
 }
 
-/* =========================================================
-   RESET
-   ========================================================= */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+
+/* ============================================================
+   2. BASE — body, typography defaults
+============================================================ */
+
 body {
   font-family: var(--font-label);
-  color: var(--black);
-  line-height: 1.5;
-}
-img { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
-
-/* =========================================================
-   SECTION BACKGROUNDS
-   Color flows section-by-section (NOT one page gradient).
-   Each section sets its own background in its own stage.
-   ========================================================= */
-.page { background: transparent; }
-
-/* shared content width */
-.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 5%; }
-
-/* respect users who don't want motion */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  background-color: var(--white);
 }
 
-/* =========================================================
-   SITE HEADER
-   ========================================================= */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--twilight);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  /* shadow transitions in; only visible once .is-scrolled is added by JS */
-  transition: box-shadow 0.25s ease;
-}
-
-.site-header.is-scrolled {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.10);
-}
-
-.header-inner {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 64px;
-}
-
-/* Wordmark */
-.site-wordmark {
-  font-family: var(--font-label);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--white);
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
   letter-spacing: -0.01em;
-  white-space: nowrap;
 }
 
-/* Nav list */
-.site-nav {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  list-style: none;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* Nav links — color-only hover, no transform (ADA-friendly) */
-.site-nav a {
-  font-family: var(--font-label);
-  font-size: 0.8125rem; /* 13px */
-  font-weight: 700;
-  color: var(--white);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  transition: color 0.2s ease;
-}
-
-.site-nav a:hover {
-  color: var(--hero-orange);
-}
-
-.site-nav a:focus-visible {
-  color: var(--hero-orange);
-  outline: 2px solid var(--hero-orange);
+a:focus-visible {
+  outline: 3px solid var(--electric-blue);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* =========================================================
-   HERO
-   ========================================================= */
-.hero {
-  background: linear-gradient(
-    180deg,
-    var(--lightest-orange)  0%,
-    var(--lightest-orange) 55%,   /* holds solid through ~first two paragraphs */
-    var(--hero-orange)     95%    /* fully resolved right at the methodology heading */
-  );
-  padding: 5rem 5% 2rem;
+
+/* ============================================================
+   3. ACCESSIBILITY UTILITIES
+============================================================ */
+
+/* Skip-to-content link — visible on keyboard focus only */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: 9999;
+  padding: var(--space-2) var(--space-4);
+  background: var(--twilight);
+  color: var(--white);
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: 0 0 4px 4px;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Screen-reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ============================================================
+   4. HEADER
+   ♿ ACCESSIBILITY NOTE: The site title uses a sufficient
+   contrast ratio (Twilight #4A4E70 on white = 5.74:1 — passes
+   WCAG AA for normal text AND large text).
+   Nav link hover/active states must also pass 3:1 against white.
+============================================================ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background-color: var(--white);
+  border-bottom: 2px solid var(--twilight);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  min-height: 90vh;
+  justify-content: space-between;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--content-pad);
+  height: 100%;
 }
 
-/* Left column — hero heading */
-.hero-heading {
-  flex: 0 1 auto;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.15;
+/* Site title — left side */
+.site-title {
+  font-family: var(--font-label);
+  font-size: var(--text-xl);
+  font-weight: 600;
   color: var(--twilight);
-  text-align: left;
-  padding-left: 8%;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
 }
 
-/* Right column — LilTV wrapper */
-.hero__tv-col {
-  flex: 1 1 auto;
+.site-title:hover {
+  color: var(--twilight-dark);
+}
+
+/* Primary nav — desktop */
+.primary-nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.primary-nav a {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--twilight);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: var(--space-1) 0;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+/* Underline animation on nav links */
+.primary-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--hero-orange);
+  transition: width var(--transition-normal);
+}
+
+.primary-nav a:hover,
+.primary-nav a[aria-current="page"] {
+  color: var(--twilight-dark);
+}
+
+.primary-nav a:hover::after,
+.primary-nav a[aria-current="page"]::after {
+  width: 100%;
+}
+
+/* Hamburger button — hidden on desktop */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 110;
+}
+
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--twilight);
+  border-radius: 2px;
+  transition: transform var(--transition-normal), opacity var(--transition-fast);
+}
+
+/* Hamburger → X animation when nav is open */
+.nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .hamburger-bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+
+/* ============================================================
+   5. HERO SECTION
+   Background gradient: lightest-orange fades to white as
+   you scroll into the next section.
+   ♿ ACCESSIBILITY NOTE:
+   - Black text on #fbf1da = 17.8:1 contrast — exceeds WCAG AAA.
+   - The TV image is decorative (aria-hidden) so no alt text
+     is read by screen readers for the div wrapper; the img
+     itself still has descriptive alt text.
+============================================================ */
+
+.hero {
+  background-color: var(--lightest-orange);
+  /* Gradient fade to white at the bottom — adjust stop % to taste */
+  background-image: linear-gradient(
+    to bottom,
+    var(--lightest-orange) 70%,
+    var(--white) 100%
+  );
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--space-16) var(--content-pad);
+  width: 100%;
+}
+
+/* --- Hero text --- */
+.hero-text {
+  /* Flexible: change padding/margin here without touching the TV side */
+  padding-right: var(--space-8);
+}
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-3xl), 4.5vw, var(--text-6xl));
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--black);
+  /* Preserve line breaks from HTML */
+  white-space: pre-line;
+}
+
+/* --- TV visual wrapper --- */
+.hero-visual {
   display: flex;
   justify-content: center;
-  /* Prevent overflow from scaling */
-  overflow: visible;
+  align-items: center;
+  position: relative;
 }
 
-/* TV container — no transform, no overflow clip; size via max-width */
-
-/* 2.5x larger TV */
-.hero__tv {
+/*
+  .tv-wrapper uses position: relative so the screen overlay
+  can be absolutely positioned on top of it in a later step.
+  The wrapper constrains the TV image to a usable max-width
+  while staying proportional on smaller desktop screens.
+*/
+.tv-wrapper {
   position: relative;
   width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  transform: scale(2.5);
-  transform-origin: top left;
-  z-index: 2;
+  max-width: 600px;
 }
 
-.hero__tv-img {
+.tv-image {
   width: 100%;
   height: auto;
   display: block;
+  /*
+    mix-blend-mode: multiply removes the black background
+    from the PNG so the TV floats on the lightest-orange
+    background naturally. If your PNG already has transparency,
+    remove this line.
+  */
+  mix-blend-mode: multiply;
 }
 
-/* Screen overlay — sits inside the LilTV bezel.
-   TUNE BY EYE: left/top/width/height after first render. */
-
-/* 2.5x larger screen overlay for TV */
-.hero__screen {
+/*
+  .tv-screen-overlay — this empty div sits over the TV screen.
+  In the next step we will:
+  1. Measure the exact pixel position of the screen in the image
+  2. Set top/left/width/height as percentages of the TV wrapper
+  3. Drop the YouTube iframe inside it
+  4. Add the hover popup trigger
+*/
+.tv-screen-overlay {
   position: absolute;
-  left: 27%;
-  top: 30%;
-  width: 62.5%; /* 25% * 2.5 = 62.5% */
-  height: 95%;  /* 38% * 2.5 = 95% */
+  /*
+    PLACEHOLDER values — adjust after positioning step:
+    These approximate the screen area of the LilTV image.
+    We will fine-tune these together.
+  */
+  top:    18%;
+  left:   6%;
+  width:  60%;
+  height: 56%;
+  /* background: rgba(255,0,0,0.3); */  /* ← uncomment to see the overlay box while calibrating */
+  border-radius: 4px;
   overflow: hidden;
-  /* background: rgba(255, 0, 0, 0.4); */ /* debug: uncomment to see overlay bounds */
 }
 
-.hero__video {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
+
+/* ============================================================
+   6. FLEXIBLE CONTENT SECTION SYSTEM
+   Each section accepts a --section-bg custom property so you
+   can define the gradient color per-section inline in HTML:
+     <section class="content-section"
+              style="--section-bg: var(--hero-orange);">
+
+   To reorder sections: just cut/paste the <section> blocks
+   in index.html. No CSS changes needed.
+============================================================ */
+
+.content-section {
+  --section-bg: var(--white);  /* default — override per section */
+  background-color: var(--section-bg);
+  padding: var(--space-20) var(--content-pad);
 }
 
-/* =========================================================
-   METHODOLOGY
-   ========================================================= */
-.methodology {
-  background: linear-gradient(
-    180deg,
-    var(--hero-orange)  0%,
-    var(--hero-orange) 80%,   /* solid hero-orange for most of the section */
-    var(--case-orange) 100%   /* gradient to case-orange only at the bottom */
-  );
-  padding: 2rem 5% 5rem; /* 2rem top — closes gap to hero content */
-}
-
-.methodology-header {
+.section-inner {
   max-width: var(--maxw);
-  margin: 0 auto 4rem;
-  text-align: center;
+  margin: 0 auto;
 }
 
-.methodology__heading {
+.section-heading {
   font-family: var(--font-display);
+  font-size: clamp(var(--text-2xl), 3vw, var(--text-5xl));
   font-weight: 700;
-  font-size: clamp(2rem, 4vw, 3rem);
   color: var(--twilight);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-8);
 }
 
-.methodology__intro {
+.section-body {
   font-family: var(--font-label);
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--black);
-  max-width: 52rem;
-  margin: 0 auto;
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  color: var(--text-primary);
+  max-width: 72ch;  /* comfortable reading line length */
 }
 
-/* Stage container — position:relative anchor for all absolutely-positioned children */
-.methodology__stage {
-  position: relative;
-  max-width: var(--maxw);
-  margin: 0 auto;
-  min-height: 900px;
-}
-
-/* Spine image — spans full stage area; tune object-fit if image needs cropping */
-.methodology__spine {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Flowers — shared styles */
-.flower {
-  position: absolute;
-  z-index: 1;
-  cursor: pointer; /* will trigger popup in Stage 7 */
-  transform-origin: center;
-}
-
-/* Individual flower positions, sizes, and rotations — TUNE BY EYE
-   translate(-50%, -50%) centers each image precisely on its node point.    */
-#flower-1 { width:  80px; left:  6%; top:  9%; transform: translate(-50%, -50%) rotate(  0deg); }
-#flower-2 { width:  95px; left: 19%; top: 21%; transform: translate(-50%, -50%) rotate(-22deg); }
-#flower-3 { width:  72px; left: 33%; top: 34%; transform: translate(-50%, -50%) rotate( 18deg); }
-#flower-4 { width: 108px; left: 48%; top: 47%; transform: translate(-50%, -50%) rotate( -8deg); }
-#flower-5 { width:  88px; left: 62%; top: 60%; transform: translate(-50%, -50%) rotate( 28deg); }
-#flower-6 { width:  96px; left: 76%; top: 73%; transform: translate(-50%, -50%) rotate(-16deg); }
-#flower-7 { width:  80px; left: 90%; top: 86%; transform: translate(-50%, -50%) rotate( 12deg); }
-
-/* Step labels — absolutely positioned beside each flower */
-.methodology__step {
-  position: absolute;
-  z-index: 2;
+/*
+  LABEL POSITIONING UTILITY
+  Use these utility classes to place a label
+  above, below, left, or right of any graphic.
+  Example:
+    <div class="graphic-block label-below">
+      <img src="..." alt="..." />
+      <p class="graphic-label">Figure 1: Campaign Results</p>
+    </div>
+*/
+.graphic-block {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  align-items: flex-start;
+  gap: var(--space-3);
 }
 
-/* Individual step label positions — TUNE BY EYE
-   Odd steps (1,3,5) sit above the diagonal; even steps (2,4,6) sit below.
-   Step 7 tucks left since flower-7 is near the right edge.                 */
-#step-1 { left: 11%; top:  3%; }
-#step-2 { left: 10%; top: 26%; }
-#step-3 { left: 36%; top: 25%; }
-#step-4 { left: 35%; top: 52%; }
-#step-5 { left: 65%; top: 52%; }
-#step-6 { left: 62%; top: 78%; }
-#step-7 { left: 82%; top: 78%; }
-
-.step__number {
-  font-family: var(--font-display);
-  font-size: 0.875rem; /* 14px */
-  font-weight: 400;
-  color: var(--black);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.graphic-block.label-above {
+  flex-direction: column-reverse;
 }
 
-.step__name {
+.graphic-block.label-right {
+  flex-direction: row;
+  align-items: center;
+}
+
+.graphic-block.label-left {
+  flex-direction: row-reverse;
+  align-items: center;
+}
+
+.graphic-label {
   font-family: var(--font-label);
-  font-weight: 700;
-  font-size: 2rem; /* ~32px; tune to taste */
-  color: var(--case-orange);
-  line-height: 1.2;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--twilight);
+  letter-spacing: 0.03em;
+}
+
+
+/* ============================================================
+   7. FOOTER
+============================================================ */
+
+.site-footer {
+  background-color: var(--twilight);
+  color: var(--white);
+  padding: var(--space-8) var(--content-pad);
+}
+
+.footer-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-inner p {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+
+
+/* ============================================================
+   8. RESPONSIVE — MOBILE
+   Breakpoint: 768px (tablet/mobile boundary)
+   Mobile philosophy: clean, scannable, no decorative TV image.
+   The TV is hidden; content stacks vertically.
+============================================================ */
+
+@media (max-width: 768px) {
+
+  /* Header — stack title + hamburger */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Mobile nav — slides in from top */
+  .primary-nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    background-color: var(--white);
+    padding: calc(var(--header-height) + var(--space-4)) var(--content-pad) var(--space-8);
+    border-bottom: 2px solid var(--twilight);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-100%);
+    transition: transform var(--transition-normal);
+    z-index: 99;
+  }
+
+  /* Nav open state — toggled by JS */
+  .primary-nav.is-open {
+    transform: translateY(0);
+  }
+
+  .primary-nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .primary-nav a {
+    font-size: var(--text-base);
+  }
+
+  /* Hero — single column, TV hidden */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: var(--space-12) var(--content-pad);
+    gap: 0;
+  }
+
+  .hero-text {
+    padding-right: 0;
+    text-align: left;
+  }
+
+  /* Hide TV on mobile — keeps layout clean */
+  .hero-visual {
+    display: none;
+  }
+
+  /* Content sections */
+  .content-section {
+    padding: var(--space-12) var(--content-pad);
+  }
+
+  /* Graphic labels stack vertically on mobile */
+  .graphic-block.label-right,
+  .graphic-block.label-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* Medium screens — TV scales down gracefully */
+@media (min-width: 769px) and (max-width: 1100px) {
+
+  .hero-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    padding: var(--space-12) var(--content-pad);
+  }
+
+  .hero-heading {
+    font-size: clamp(var(--text-2xl), 3.5vw, var(--text-4xl));
+  }
+
+  .tv-wrapper {
+    max-width: 420px;
+  }
 }

@@ -3,139 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kim Matthews — Strategy + Design</title>
+  <meta name="description" content="Kim Matthews — Strategy & Design Portfolio. Strategic storytelling and communications for public interest." />
+  <title>Kim Matthews Portfolio</title>
 
-  <!-- Google Fonts: Overpass Mono (display) + IBM Plex Sans (labels/body) + Special Elite (free typewriter fallback for popups) -->
+  <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet" />
 
-  <!-- Adobe Fonts (Secret Service Typewriter): paste your Adobe Fonts kit <link> here when ready -->
-  <!-- <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css" /> -->
+  <!-- Fonts: Overpass Mono (display) + IBM Plex Sans (body/labels) + Special Elite (popup fallback) -->
+  <link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=Special+Elite&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="css/reset.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
-  <!-- HEADER (Stage 2) -->
-  <header class="site-header" id="top">
+  <!-- ============================================================
+       SKIP NAV — accessibility: lets screen reader / keyboard
+       users jump directly to content
+  ============================================================ -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="site-header" role="banner">
     <div class="header-inner">
-      <a href="#top" class="site-wordmark">Kim Matthews ~ Strategy &amp; Design Portfolio</a>
-      <nav aria-label="Primary">
-        <ul class="site-nav">
+
+      <a href="#home" class="site-title" aria-label="Kim Matthews Portfolio — home">
+        Kim Matthews Portfolio
+      </a>
+
+      <!-- Hamburger toggle — visible on mobile only -->
+      <button
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul role="list">
           <li><a href="#home">Home</a></li>
           <li><a href="#methodology">Methodology</a></li>
           <li><a href="#case-studies">Case Studies</a></li>
-          <li><a href="resume.html">Resume</a></li>
+          <li><a href="#resume">Resume</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
     </div>
   </header>
 
-  <!-- page wrapper carries the top-to-bottom color gradient -->
-  <div class="page">
 
-    <!-- HERO (Stage 3) -->
-    <section class="hero" id="home">
-      <h1 class="hero-heading">Strategic<br>Storytelling,<br>A Work Horse<br>Solution.</h1>
-      <div class="hero__tv-col">
-        <div class="hero__tv">
-          <img src="images/LilTV.png" alt="Retro TV — Strategic Storytelling intro video" class="hero__tv-img" />
-          <div class="hero__screen">
-            <!-- YouTube placeholder — swap VIDEO_ID for real video ID when ready -->
-            <iframe
-              class="hero__video"
-              src="https://www.youtube.com/embed/VIDEO_ID?rel=0"
-              title="Kim Matthews — Strategic Storytelling"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="main-content">
+
+    <!-- ----------------------------------------------------------
+         HERO SECTION
+         Background: --lightest-orange (#fbf1da)
+         Layout: text left / TV right (desktop) | text only (mobile)
+    ---------------------------------------------------------- -->
+    <section class="hero" id="home" aria-label="Hero — Strategic Storytelling">
+
+      <div class="hero-inner">
+
+        <!-- Headline -->
+        <div class="hero-text">
+          <h1 class="hero-heading">
+            Strategic<br />
+            Storytelling,<br />
+            A Solution's<br />
+            Work Horse
+          </h1>
+        </div>
+
+        <!-- TV graphic — hidden on mobile via CSS -->
+        <div class="hero-visual" aria-hidden="true">
+          <!--
+            PLACEMENT NOTE:
+            liltv.png should be in /assets/images/liltv.png
+            The TV screen area will be targeted later for
+            the YouTube embed + hover popup feature.
+          -->
+          <div class="tv-wrapper">
+            <img
+              src="assets/images/liltv.png"
+              alt="Vintage yellow television set — Kim Matthews Portfolio"
+              class="tv-image"
+              loading="eager"
+              decoding="async"
+              width="600"
+              height="500"
+            />
+            <!--
+              FUTURE: YouTube embed will be absolutely positioned
+              inside .tv-screen-overlay — wired in next step
+            -->
+            <div class="tv-screen-overlay" id="tv-screen" aria-hidden="true">
+              <!-- YouTube iframe goes here in next step -->
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- METHODOLOGY (Stages 4–7) -->
-    <section class="methodology" id="methodology">
 
-      <div class="methodology-header">
-        <h2 class="methodology__heading">The 7-Step Methodology</h2>
-        <p class="methodology__intro">Every step of the seven-step method is a stage in building a story strong enough to move money, power, and people, and the strategitic team who can land that story in a single sentence is the one who gets the project funded.</p>
+    <!-- ----------------------------------------------------------
+         SECTION TEMPLATE — duplicate this block to add sections.
+         Change the id, aria-label, and --section-bg custom property
+         to shift the gradient color for that section.
+    ---------------------------------------------------------- -->
+    <!--
+    <section class="content-section" id="methodology"
+             style="--section-bg: var(--hero-orange);"
+             aria-label="Methodology">
+      <div class="section-inner">
+        <h2 class="section-heading">Methodology</h2>
+        <div class="section-body">
+          Content goes here.
+        </div>
       </div>
-
-      <!-- Stage container — spine + flowers + labels all absolutely positioned -->
-      <div class="methodology__stage">
-
-        <!-- Diagonal spine throughline -->
-        <img src="images/Spine.png" class="methodology__spine" alt="" aria-hidden="true">
-
-        <!-- Step 1 -->
-        <img src="images/flower.png" class="flower" id="flower-1" data-step="1" alt="" aria-label="Step 1: The Mandate">
-        <div class="methodology__step" id="step-1" data-step="1">
-          <span class="step__number">Step 1</span>
-          <span class="step__name">The Mandate</span>
-        </div>
-
-        <!-- Step 2 -->
-        <img src="images/flower.png" class="flower" id="flower-2" data-step="2" alt="" aria-label="Step 2: R&amp;D / Listening">
-        <div class="methodology__step" id="step-2" data-step="2">
-          <span class="step__number">Step 2</span>
-          <span class="step__name">R&amp;D / Listening</span>
-        </div>
-
-        <!-- Step 3 -->
-        <img src="images/flower.png" class="flower" id="flower-3" data-step="3" alt="" aria-label="Step 3: Stakeholder Alignment">
-        <div class="methodology__step" id="step-3" data-step="3">
-          <span class="step__number">Step 3</span>
-          <span class="step__name">Stakeholder Alignment</span>
-        </div>
-
-        <!-- Step 4 -->
-        <img src="images/flower.png" class="flower" id="flower-4" data-step="4" alt="" aria-label="Step 4: Strategic Co-Creation">
-        <div class="methodology__step" id="step-4" data-step="4">
-          <span class="step__number">Step 4</span>
-          <span class="step__name">Strategic Co-Creation</span>
-        </div>
-
-        <!-- Step 5 -->
-        <img src="images/flower.png" class="flower" id="flower-5" data-step="5" alt="" aria-label="Step 5: Mapping the Future">
-        <div class="methodology__step" id="step-5" data-step="5">
-          <span class="step__number">Step 5</span>
-          <span class="step__name">Mapping the Future</span>
-        </div>
-
-        <!-- Step 6 -->
-        <img src="images/flower.png" class="flower" id="flower-6" data-step="6" alt="" aria-label="Step 6: Securing Investors">
-        <div class="methodology__step" id="step-6" data-step="6">
-          <span class="step__number">Step 6</span>
-          <span class="step__name">Securing Investors</span>
-        </div>
-
-        <!-- Step 7 -->
-        <img src="images/flower.png" class="flower" id="flower-7" data-step="7" alt="" aria-label="Step 7: Implementation &amp; Debrief">
-        <div class="methodology__step" id="step-7" data-step="7">
-          <span class="step__number">Step 7</span>
-          <span class="step__name">Implementation &amp; Debrief</span>
-        </div>
-
-      </div><!-- /.methodology__stage -->
-
     </section>
+    -->
 
-    <!-- CASE STUDIES (Stage 8) -->
-    <section class="case-studies" id="case-studies">
-      <!-- builds in Stage 8 -->
-    </section>
 
-    <!-- FOOTER / CONTACT (Stage 9) -->
-    <footer class="site-footer" id="contact">
-      <!-- builds in Stage 9 -->
-    </footer>
+  </main><!-- /main -->
 
-  </div>
 
-  <script src="js/script.js"></script>
+  <!-- ============================================================
+       FOOTER — placeholder
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p>&copy; <span id="year"></span> Kim Matthews. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="js/nav.js" defer></script>
+  <script>
+    // Auto-update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
