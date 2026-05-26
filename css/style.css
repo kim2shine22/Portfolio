@@ -127,62 +127,73 @@ a { color: inherit; text-decoration: none; }
     var(--lightest-orange) 55%,   /* holds solid through ~first two paragraphs */
     var(--hero-orange)     95%    /* fully resolved right at the methodology heading */
   );
-  padding: 5rem 5%; /* top + bottom padding; sized by content */
-}
-
-.hero-inner {
-  max-width: var(--maxw);
-  margin: 0 auto;
+  padding: 5rem 5% 2rem;
   display: flex;
-  flex-direction: row;
-  align-items: center; /* vertically centers the heading block against the paragraph block */
-  gap: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 90vh;
 }
 
-/* Left column — heading, ~35% wide, left-justified, 4-line stacked block */
+/* Left column — hero heading */
 .hero-heading {
-  flex: 0 0 35%;
+  flex: 0 1 auto;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2rem, 4vw, 3.25rem);
   line-height: 1.15;
-  color: #a088a0;
+  color: var(--twilight);
   text-align: left;
+  padding-left: 8%;
 }
 
-/* Right column — three paragraphs stacked, justified.
-   TUNE BY EYE: adjust max-width and padding-right together. */
-.hero-intro {
-  flex: 1;
-  max-width: 55rem;
-  padding-right: 8%;
+/* Right column — LilTV wrapper */
+.hero__tv-col {
+  flex: 1 1 auto;
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  font-family: var(--font-label);
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--black);
+  justify-content: center;
+  /* Prevent overflow from scaling */
+  overflow: visible;
 }
 
-.hero__para {
-  text-align: justify;
+/* TV container — no transform, no overflow clip; size via max-width */
+
+/* 2.5x larger TV */
+.hero__tv {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  transform: scale(2.5);
+  transform-origin: top left;
+  z-index: 2;
 }
 
-/* Inline sentence wrappers — start invisible, fade in via JS observer */
-.hero__sentence {
-  display: inline;
-  opacity: 0;
-  transition: opacity 1s ease;
+.hero__tv-img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-/* Reduced-motion: immediately visible.
-   Global * { transition: none !important } kills the fade;
-   this ensures spans aren't stuck at opacity 0. */
-@media (prefers-reduced-motion: reduce) {
-  .hero__sentence {
-    opacity: 1;
-  }
+/* Screen overlay — sits inside the LilTV bezel.
+   TUNE BY EYE: left/top/width/height after first render. */
+
+/* 2.5x larger screen overlay for TV */
+.hero__screen {
+  position: absolute;
+  left: 27%;
+  top: 30%;
+  width: 62.5%; /* 25% * 2.5 = 62.5% */
+  height: 95%;  /* 38% * 2.5 = 95% */
+  overflow: hidden;
+  /* background: rgba(255, 0, 0, 0.4); */ /* debug: uncomment to see overlay bounds */
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
 }
 
 /* =========================================================
